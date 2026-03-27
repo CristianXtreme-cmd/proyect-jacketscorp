@@ -1,0 +1,178 @@
+/* Paleta de colores: Azul, Rojo y Blanco */
+:root {
+    --primary-blue: #0056b3; /* Azul principal */
+    --hover-blue: #004494;   /* Azul para hover */
+    --accent-red: #d32f2f;   /* Rojo para acciones principales/alertas */
+    --light-bg: #f8f9fa;     /* Blanco grisáceo para fondo */
+    --white: #ffffff;        /* Blanco puro */
+    --text-dark: #333333;
+    --table-header-bg: #e2e6ea;
+}
+
+/* Contenedor principal con fondo azul, rojo y blanco */
+.gestion-container {
+    background: linear-gradient(135deg, 
+        rgba(0, 86, 179, 0.15) 0%,
+        rgba(211, 47, 47, 0.12) 50%,
+        rgba(248, 249, 250, 0.95) 100%);
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    position: relative;
+}
+
+/* Capa decorativa adicional con los colores más definidos */
+.gestion-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 0% 0%, rgba(0, 86, 179, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(211, 47, 47, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Asegurar que el contenido esté por encima del fondo */
+.gestion-container > .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Botón Regresar (Estilo Azul) */
+.btn-regresar {
+    background-color: var(--primary-blue) !important;
+    color: var(--white) !important;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-regresar:hover {
+    background-color: var(--hover-blue) !important;
+}
+
+/* Encabezado */
+.gestion-header {
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.title-main {
+    color: var(--primary-blue) !important;
+    font-weight: 700;
+    font-size: 1.7rem;
+}
+
+/* Tarjeta de la Tabla (Fondo Blanco) */
+.table-card {
+    background-color: var(--white) !important;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: none;
+    overflow: hidden;
+}
+
+/* Estilos de la Tabla con alta especificidad */
+.gestion-container .custom-table thead {
+    background-color: var(--table-header-bg) !important;
+    color: var(--primary-blue);
+}
+
+.gestion-container .custom-table th {
+    padding: 12px;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.gestion-container .custom-table td {
+    padding: 12px;
+    vertical-align: middle;
+    border-top: 1px solid #eee;
+}
+
+.row-hover:hover {
+    background-color: rgba(0, 86, 179, 0.03) !important; /* Ligero azul en hover */
+}
+
+/* Badge de Talla (Azul suave) */
+.talla-badge {
+    background-color: #e7f1ff;
+    color: var(--primary-blue);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.7rem;
+}
+
+/* Botones de Acción en la Tabla */
+.action-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+/* Botón Editar (Azul) */
+.edit-btn {
+    color: var(--primary-blue);
+    background-color: rgba(0, 86, 179, 0.1);
+}
+
+.edit-btn:hover {
+    background-color: var(--primary-blue) !important;
+    color: var(--white) !important;
+}
+
+/* Botón Eliminar (Rojo) */
+.delete-btn {
+    color: var(--accent-red);
+    background-color: rgba(211, 47, 47, 0.1);
+}
+
+.delete-btn:hover {
+    background-color: var(--accent-red) !important;
+    color: var(--white) !important;
+}
+
+/* Botón Añadir Producto (Estilo Rojo) */
+.btn-save-custom {
+    background-color: var(--accent-red) !important;
+    color: var(--white) !important;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-weight: 600;
+    border: none;
+}
+
+.btn-save-custom:hover {
+    background-color: #b71c1c !important; /* Rojo más oscuro en hover */
+}
+
+/* Modal Estilos */
+.modal-custom-header {
+    background-color: var(--primary-blue) !important;
+    color: var(--white) !important;
+    border: none;
+}
+
+.modal-content {
+    background-color: var(--white) !important;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+}

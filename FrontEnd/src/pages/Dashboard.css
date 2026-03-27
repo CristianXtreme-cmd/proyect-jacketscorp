@@ -1,0 +1,156 @@
+:root {
+    --corp-blue: #003366;
+    --corp-red: #d9534f;
+    --corp-light: #f8f9fa;
+    --corp-white: #ffffff;
+    --footer-bg: #1a1d21;
+}
+
+.dashboard-container {
+    background-color: var(--corp-light);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar */
+.corp-navbar { 
+    border-bottom: 3px solid var(--corp-red); 
+    background-color: white !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.corp-brand { 
+    font-weight: 800; 
+    color: var(--corp-blue) !important; 
+    text-transform: uppercase; 
+}
+
+.corp-brand span { 
+    color: var(--corp-red); 
+}
+
+/* Header */
+.dashboard-header {
+    background-color: var(--corp-blue);
+    background-image: linear-gradient(135deg, var(--corp-blue) 0%, #001f3f 100%);
+    color: var(--corp-white);
+    padding: 60px 0;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.corp-card { 
+    border: none; 
+    border-radius: 12px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    background-color: white;
+}
+
+.corp-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.welcome-card { 
+    border-left: 6px solid var(--corp-blue); 
+}
+
+.stats-card { 
+    border-bottom: 6px solid var(--corp-red); 
+}
+
+.stats-number { 
+    font-size: 3rem; 
+    font-weight: bold; 
+    color: var(--corp-blue); 
+}
+
+/* Buttons */
+.btn-corp { 
+    background-color: var(--corp-blue); 
+    color: white; 
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-corp:hover { 
+    background-color: #002244; 
+    color: white; 
+}
+
+.btn-outline-corp { 
+    border: 2px solid var(--corp-blue); 
+    color: var(--corp-blue); 
+    font-weight: 600; 
+    transition: 0.3s;
+}
+
+.btn-outline-corp:hover {
+    background-color: var(--corp-blue);
+    color: white;
+}
+
+/* Footer (Replica de la Imagen) */
+.main-footer { 
+    background-color: var(--footer-bg); 
+    color: #adb5bd; 
+    padding: 70px 0 30px 0; 
+    font-size: 0.95rem;
+    margin-top: 60px;
+}
+
+.footer-brand { 
+    color: white; 
+    display: flex; 
+    align-items: center; 
+    font-weight: bold; 
+    font-size: 1.5rem; 
+    margin-bottom: 20px; 
+}
+
+.footer-brand i { 
+    color: #2b7fff; 
+    margin-right: 12px; 
+}
+
+.footer-title { 
+    color: white; 
+    font-weight: bold; 
+    margin-bottom: 25px; 
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.contact-info li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info i { 
+    color: #2b7fff; 
+    width: 25px; 
+    margin-right: 10px; 
+    text-align: center; 
+    font-size: 1.1rem;
+}
+
+.social-bar a { 
+    color: #adb5bd; 
+    margin-right: 20px; 
+    font-size: 1.3rem; 
+    transition: color 0.3s;
+}
+
+.social-bar a:hover {
+    color: white;
+}
+
+.footer-bottom { 
+    border-top: 1px solid #2d3238; 
+    padding-top: 25px; 
+    margin-top: 50px; 
+}

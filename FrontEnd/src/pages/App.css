@@ -1,0 +1,48 @@
+/* Reset y Estilos Base */
+.app-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #213547;
+  background-color: #ffffff;
+}
+
+/* Ajuste para que las imágenes del carrusel no sean gigantes */
+.carousel-item img {
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Estilos de Tarjetas */
+.card {
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-img-top {
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Footer y Texto */
+footer {
+  margin-top: 50px;
+}
+
+/* Adaptación Dark Mode (opcional si usas el root original) */
+@media (prefers-color-scheme: dark) {
+  .app-container {
+    background-color: #1a1a1a;
+    color: white;
+  }
+  .bg-light {
+    background-color: #2a2a2a !important;
+  }
+  .text-dark {
+    color: #f8f9fa !important;
+  }
+}

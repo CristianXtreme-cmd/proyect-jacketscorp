@@ -1,0 +1,150 @@
+:root {
+    --corp-blue: #003366;
+    --corp-red: #d9534f;
+    --corp-light: #f8f9fa;
+    --corp-white: #ffffff;
+    --footer-bg: #1a1d21;
+}
+
+.dashboard-container {
+    background: var(--corp-light);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.corp-navbar {
+    border-bottom: 3px solid var(--corp-red);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--corp-blue) !important;
+    text-transform: uppercase;
+}
+
+.navbar-brand span {
+    color: var(--corp-red);
+}
+
+/* HEADER */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--corp-blue), #001f3f);
+    color: white;
+    padding: 50px 0;
+    margin-bottom: 40px;
+}
+
+/* CARDS */
+.card-custom {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: .3s;
+    background: white;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.welcome-card {
+    border-left: 5px solid var(--corp-blue);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--corp-blue);
+}
+
+/* BOTONES */
+.btn-corp {
+    background: var(--corp-blue);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    border: none;
+}
+
+.btn-corp:hover {
+    background: #002244;
+    color: white;
+}
+
+/* ICONOS */
+.action-icon {
+    padding: 20px;
+    border-radius: 50%;
+    background: #f0f4f8;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* FOOTER */
+.main-footer {
+    background: var(--footer-bg);
+    color: #adb5bd;
+    padding: 60px 0 20px 0;
+    font-size: .9rem;
+    margin-top: 50px;
+}
+
+.footer-brand {
+    color: white;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.footer-brand i {
+    color: #2b7fff;
+    margin-right: 10px;
+}
+
+.footer-title {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #888;
+}
+
+.contact-info i {
+    color: #2b7fff;
+    margin-right: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2d3238;
+    padding-top: 20px;
+    margin-top: 40px;
+}

@@ -1,0 +1,82 @@
+/* Contenedor principal que simula el "body" solo para esta página */
+.login-screen-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  background: linear-gradient(135deg, #0046ad 0%, #dc3545 100%);
+  font-family: Arial, sans-serif;
+}
+
+/* Tarjeta blanca de login */
+.login-container {
+  background-color: #fff;
+  padding: 3rem 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #0046ad;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+}
+
+/* Inputs con estilo moderno */
+.form-control {
+  width: 100%;
+  box-sizing: border-box; /* Evita que el input se salga del contenedor */
+  font-size: 1.1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1.8px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #0046ad;
+  box-shadow: 0 0 5px rgba(0, 70, 173, 0.6);
+  outline: none;
+}
+
+/* Botón llamativo */
+.btn-primary {
+  background-color: #0046ad;
+  border: none;
+  padding: 0.8rem 0;
+  width: 100%;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #003580;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Mensaje de error */
+.alert-danger {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+/* Clases de margen útiles */
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }

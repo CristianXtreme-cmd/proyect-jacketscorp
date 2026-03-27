@@ -1,0 +1,55 @@
+:root {
+    --corp-blue: #003366;
+    --corp-red: #d9534f;
+    --corp-light: #f8f9fa;
+}
+
+.corp-navbar {
+    border-bottom: 3px solid var(--corp-red);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--corp-blue) !important;
+}
+
+.navbar-brand span {
+    color: var(--corp-red);
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--corp-blue), #001f3f);
+    color: white;
+    padding: 40px 0;
+    margin-bottom: 40px;
+}
+
+.btn-corp {
+    background: var(--corp-blue);
+    color: white;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-corp:hover {
+    background: #002244;
+    color: white;
+    transform: scale(1.02);
+}
+
+.btn-outline-corp {
+    border: 2px solid var(--corp-blue);
+    color: var(--corp-blue);
+    font-weight: 600;
+    background: transparent;
+}
+
+.btn-outline-corp:hover {
+    background: var(--corp-blue);
+    color: white;
+}
+
+.form-control:focus {
+    border-color: var(--corp-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 51, 102, 0.1);
+}
