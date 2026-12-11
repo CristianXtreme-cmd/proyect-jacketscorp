@@ -1,12 +1,8 @@
-// ============================================================================
-// 1. CONFIGURACIÓN INICIAL Y CREACIÓN DE LA INSTANCIA DE AXIOS
-// ============================================================================
 import axios from "axios";
 
-// URL base de la API REST desarrollada en Laravel.
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://proyect-jacketscorp.onrender.com/api";
 
-// Creamos una instancia personalizada de Axios para reutilizarla en toda la aplicación.
 const api = axios.create({
   baseURL: API_URL,
   headers: {
@@ -15,9 +11,6 @@ const api = axios.create({
   },
 });
 
-// ============================================================================
-// 2. INTERCEPTOR DE PETICIONES (REQUEST INTERCEPTOR)
-// ============================================================================
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -26,9 +19,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// ============================================================================
-// 3. INTERCEPTOR DE RESPUESTAS (RESPONSE INTERCEPTOR)
-// ============================================================================
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -44,9 +34,6 @@ api.interceptors.response.use(
   }
 );
 
-// ============================================================================
-// 4. MÓDULO DE AUTENTICACIÓN (AUTH)
-// ============================================================================
 export const register = async (data) => {
   const res = await api.post("/register", data);
   return res.data;
@@ -71,9 +58,6 @@ export const getUser = async () => {
   return res.data;
 };
 
-// ============================================================================
-// 🔑 MÓDULO DE RECUPERACIÓN DE CONTRASEÑA
-// ============================================================================
 export const forgotPassword = async (email) => {
   const res = await api.post("/forgot-password", { email });
   return res.data;
@@ -84,9 +68,6 @@ export const resetPassword = async (data) => {
   return res.data;
 };
 
-// ============================================================================
-// 👥 MÓDULO DE GESTIÓN DE USUARIOS (ADMIN)
-// ============================================================================
 export const getUsers = async (params = {}) => {
   const res = await api.get("/users", { params });
   return res.data;
@@ -102,9 +83,6 @@ export const registerAdminUser = async (data) => {
   return res.data;
 };
 
-// ============================================================================
-// 📦 MÓDULO DE GESTIÓN DE PRODUCTOS (CRUD)
-// ============================================================================
 export const getProducts = async () => {
   const res = await api.get("/products");
   return res.data;
@@ -130,17 +108,11 @@ export const deleteProduct = async (id) => {
   return res.data;
 };
 
-// ============================================================================
-// 💰 MÓDULO DE VENTAS (Requerido para Devoluciones)
-// ============================================================================
 export const getVentas = async () => {
   const res = await api.get("/ventas");
   return res.data;
 };
 
-// ============================================================================
-// 🔄 MÓDULO DE DEVOLUCIONES
-// ============================================================================
 export const getDevoluciones = async () => {
   const res = await api.get("/devoluciones");
   return res.data;
@@ -156,5 +128,4 @@ export const updateDevolucionEstado = async (id, estado) => {
   return res.data;
 };
 
-// Exportamos la instancia configurada de Axios
 export default api;

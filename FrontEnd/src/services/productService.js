@@ -5,6 +5,8 @@ export const getProducts = async () => {
   return res.data;
 };
 
+export const getAllProducts = getProducts;
+
 export const getProductById = async (id) => {
   const res = await api.get(`/products/${id}`);
   return res.data;
