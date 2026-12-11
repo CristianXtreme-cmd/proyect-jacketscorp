@@ -21,8 +21,8 @@ return [
 
     'allowed_origins' => [
         'http://localhost:5173',
-        // Agrega aquí la URL pública de tu frontend en Render, por ejemplo:
-        // 'https://jacketscorp-frontend.onrender.com',
+        'http://localhost:3000',
+        'https://proyect-jacketscorp-1.onrender.com',
     ],
 
     'allowed_origins_patterns' => [],
