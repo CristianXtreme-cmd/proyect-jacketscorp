@@ -1,0 +1,9 @@
+# JacketsCorp
+
+JacketsCorp es una plataforma de gestión empresarial diseñada para centralizar los procesos y pruebas operativas del proyecto, organizada en un repositorio modular que reúne la base de datos, el backend, el frontend web y la aplicación móvil para facilitar su despliegue y validación funcional.
+
+La arquitectura del repositorio se divide en cuatro directorios principales que cumplen funciones complementarias. La carpeta `BD` concentra los scripts, esquemas y respaldos necesarios para estructurar y poblar la base de datos relacional en MySQL. La carpeta `Backend` contiene la lógica del servidor y los servicios expuestos mediante PHP y Laravel, empaquetados con Docker para estandarizar la ejecución y aplicar las migraciones automáticamente al iniciar el contenedor. Por su parte, la carpeta `FrontEnd` aloja la interfaz web desarrollada con React y Vite, configurada para comunicarse con el API a través de `VITE_API_URL`, mientras que la carpeta `Móvil` reúne los recursos de la aplicación móvil orientados a consumir los mismos servicios durante las pruebas integradas.
+
+Para realizar el despliegue, primero se debe provisionar la base de datos en MySQL utilizando los archivos de `BD` y definir las credenciales de conexión en el entorno del servicio backend. A continuación, se despliega el contenedor de `Backend` (por ejemplo, en Render) configurando las variables de entorno esenciales de Laravel, la conexión a base de datos y la ejecución de migraciones al arranque. Una vez disponible la URL pública del backend, se configura `VITE_API_URL` en el despliegue de `FrontEnd` para garantizar la comunicación correcta desde la interfaz web, y se ajusta la URL base correspondiente en el cliente de `Móvil` para verificar el funcionamiento extremo a extremo del sistema.
+
+Este repositorio es mantenido por CristianXtreme-cmd como parte del desarrollo y despliegue del proyecto JacketsCorp.
