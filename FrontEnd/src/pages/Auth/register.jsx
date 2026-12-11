@@ -5,9 +5,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './register.css';
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'https://proyect-jacketscorp.onrender.com'
-).replace(/\/+$/, '');
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL || 'https://proyect-jacketscorp.onrender.com';
+
+const API_BASE_URL = RAW_API_URL
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 
 const Register = () => {
   const navigate = useNavigate();
