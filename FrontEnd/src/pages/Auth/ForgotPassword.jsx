@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { forgotPassword, resetPassword } from "../../services/api";
 import Swal from "sweetalert2";
-import "./Login.css"; // Reutilizamos los estilos del login para que tengan el mismo fondo degradado
+import "./login.css"; // Reutilizamos los estilos del login para que tengan el mismo fondo degradado
 
 export default function ForgotPassword() {
   const [step, setStep] = useState(1); // Paso 1: Pedir email, Paso 2: Ingresar token y nueva clave
