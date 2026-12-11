@@ -5,8 +5,15 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContextInstance";
 import "./Principal.css";
 
-const BACKEND_ORIGIN = "http://127.0.0.1:8000";
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL || "https://proyect-jacketscorp.onrender.com";
+
+const BACKEND_ORIGIN = RAW_API_URL
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/i, "");
 const API_BASE = `${BACKEND_ORIGIN}/api`;
+
 const CART_STORAGE_KEY = "jc_cart_items";
 const CHECKOUT_DRAFT_KEY = "jc_checkout_draft";
 
@@ -211,6 +218,17 @@ const resolveImageSrc = (src) => {
   return `${BACKEND_ORIGIN}/${trimmed}`;
 };
 
+const getSavedUserFallback = () => {
+  try {
+    const raw = localStorage.getItem("user");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
 const getAuthToken = () => {
   const directKeys = ["token", "auth_token", "access_token", "jwt", "bearer_token"];
   for (const key of directKeys) {
@@ -262,7 +280,7 @@ const Principal = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("Todas");
   const [sacoFilter, setSacoFilter] = useState("Todos los Sacos");
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(() => auth?.user || getSavedUserFallback());
   const hasScrolledOnSearchRef = useRef(false);
 
   const [cart, setCart] = useState(() => {
@@ -386,9 +404,20 @@ const Principal = () => {
 
   useEffect(() => {
     const token = getAuthToken();
+    const fallbackUser = auth?.user || getSavedUserFallback();
+
     if (!token) {
-      setCurrentUser(null);
+      setCurrentUser(fallbackUser || null);
       return;
+    }
+
+    if (fallbackUser) {
+      setCurrentUser((prev) => prev || fallbackUser);
+      setCustomerForm((prev) => ({
+        nombre_cliente: prev.nombre_cliente || fallbackUser.name || fallbackUser.nombre || "",
+        telefono: prev.telefono || fallbackUser.telefono || fallbackUser.phone || "",
+        direccion: prev.direccion || fallbackUser.direccion || fallbackUser.address || "",
+      }));
     }
 
     fetch(`${API_BASE}/me`, {
@@ -400,19 +429,19 @@ const Principal = () => {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         const u = data?.user || data?.data || data;
-        if (!u) {
-          setCurrentUser(null);
-          return;
-        }
-        setCurrentUser(u);
+        if (!u) return;
+        const merged = { ...(fallbackUser || {}), ...u };
+        setCurrentUser(merged);
         setCustomerForm((prev) => ({
-          nombre_cliente: prev.nombre_cliente || u.name || u.nombre || "",
-          telefono: prev.telefono || u.telefono || u.phone || "",
-          direccion: prev.direccion || u.direccion || u.address || "",
+          nombre_cliente: prev.nombre_cliente || merged.name || merged.nombre || "",
+          telefono: prev.telefono || merged.telefono || merged.phone || "",
+          direccion: prev.direccion || merged.direccion || merged.address || "",
         }));
       })
-      .catch(() => setCurrentUser(null));
-  }, []);
+      .catch(() => {
+        if (fallbackUser) setCurrentUser(fallbackUser);
+      });
+  }, [auth?.user]);
 
   const handleLogoutPrincipal = async () => {
     if (auth?.logout) {
