@@ -5,6 +5,10 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './register.css';
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || 'https://proyect-jacketscorp.onrender.com'
+).replace(/\/+$/, '');
+
 const Register = () => {
   const navigate = useNavigate();
 
@@ -53,16 +57,22 @@ const Register = () => {
       return;
     }
 
+    const payload = {
+      ...formData,
+      name: formData.name.trim(),
+      email: formData.email.trim().toLowerCase()
+    };
+
     setLoading(true);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/register', {
+      const response = await fetch(`${API_BASE_URL}/api/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload)
       });
 
       const data = await response.json();
