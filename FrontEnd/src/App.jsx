@@ -3,7 +3,7 @@ import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AuthContext } from "./context/AuthContextInstance";
 
 import Login from "./pages/Auth/login.jsx";
-import Register from "./pages/Auth/Register.jsx";
+import Register from "./pages/Auth/register.jsx";
 import ForgotPassword from "./pages/Auth/ForgotPassword.jsx";
 import Principal from "./pages/principal.jsx";
 import Dashboard from "./pages/dashboard.jsx";
