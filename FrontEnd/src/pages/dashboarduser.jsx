@@ -3,7 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContextInstance";
 import "./Dashboarduser.css";
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL || "https://proyect-jacketscorp.onrender.com";
+
+const API_BASE = `${RAW_API_URL.trim().replace(/\/+$/, "").replace(/\/api$/i, "")}/api`;
 
 const getStoredToken = () => {
   const keys = ["token", "auth_token", "access_token", "jwt", "bearer_token"];
@@ -40,7 +43,12 @@ const Dashboarduser = () => {
     try {
       const meRes = await fetch(`${API_BASE}/me`, { headers });
       if (!meRes.ok) {
-        navigate("/login", { replace: true });
+        if (meRes.status === 401) {
+          ["token", "auth_token", "access_token", "jwt", "bearer_token", "user"].forEach((k) =>
+            localStorage.removeItem(k)
+          );
+          navigate("/login", { replace: true });
+        }
         return;
       }
 
@@ -73,8 +81,14 @@ const Dashboarduser = () => {
   }, [navigate]);
 
   useEffect(() => {
-    cargarDatosUsuario();
-  }, [cargarDatosUsuario]);
+    let active = true;
+    if (active) {
+      cargarDatosUsuario();
+    }
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLogout = async () => {
     if (logout) await logout();
