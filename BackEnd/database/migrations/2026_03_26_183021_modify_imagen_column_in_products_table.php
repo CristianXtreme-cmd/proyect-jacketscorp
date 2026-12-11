@@ -8,15 +8,31 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->string('imagen', 255)->nullable()->change();
-        });
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
+        if (Schema::hasColumn('products', 'imagen')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->string('imagen', 255)->nullable()->change();
+            });
+        } else {
+            Schema::table('products', function (Blueprint $table) {
+                $table->string('imagen', 255)->nullable();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->string('imagen', 45)->nullable()->change();
-        });
+        if (!Schema::hasTable('products')) {
+            return;
+        }
+
+        if (Schema::hasColumn('products', 'imagen')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->string('imagen', 45)->nullable()->change();
+            });
+        }
     }
 };
