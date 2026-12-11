@@ -10,14 +10,17 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'id',
-        'nombre',
-        'talla',
-        'color',
-        'precio',
-        'costo',
-        'descripcion',
-        'imagen'
+    'nombre',
+    'descripcion',
+    'precio',
+    'costo',
+    'talla',
+    'color',
+    'categoria',
+    'tipo_prenda',
+    'linea',
+    'stock',
+    'stock_minimo',
+    'imagen',
     ];
-
 }

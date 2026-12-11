@@ -1,0 +1,385 @@
+.usuarios-layout * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.usuarios-layout {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333333;
+    padding-bottom: 50px;
+}
+
+.usuarios-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.usuarios-header {
+    width: 100%;
+    background: #003366;
+    background-image: linear-gradient(135deg, #003366 0%, #001f3f 100%);
+    padding: 36px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.usuarios-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.usuarios-title {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.usuarios-subtitle {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+}
+
+.usuarios-actions-top {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-usuarios-create-admin {
+    background-color: #d9534f;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-usuarios-create-admin:hover:not(:disabled) {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.btn-usuarios-refresh {
+    background-color: #ffffff;
+    color: #003366;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-usuarios-refresh:hover:not(:disabled) {
+    background-color: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+.btn-usuarios-refresh:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-usuarios-back {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-usuarios-back:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.usuarios-admin-form-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #d9534f;
+    margin-bottom: 20px;
+}
+
+.usuarios-admin-form-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 14px;
+}
+
+.usuarios-admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.usuarios-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.usuarios-password-wrapper .usuarios-input {
+    padding-right: 76px;
+}
+
+.btn-toggle-pass-admin {
+    position: absolute;
+    right: 8px;
+    background-color: #eef2ff;
+    color: #003366;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-toggle-pass-admin:hover {
+    background-color: #dbeafe;
+}
+
+.usuarios-admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-save-admin {
+    background-color: #003366;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel-admin {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.usuarios-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.usuarios-stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border-left: 5px solid #003366;
+}
+
+.usuarios-stat-card--active {
+    border-left-color: #2ec4b6;
+}
+
+.usuarios-stat-card--inactive {
+    border-left-color: #d9534f;
+}
+
+.usuarios-stat-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #777777;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+}
+
+.usuarios-stat-value {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #003366;
+    line-height: 1.1;
+}
+
+.usuarios-stat-value--active {
+    color: #1f9d90;
+}
+
+.usuarios-stat-value--inactive {
+    color: #d9534f;
+}
+
+.usuarios-filters-bar {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.usuarios-input,
+.usuarios-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #333333;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.usuarios-input:focus,
+.usuarios-select:focus {
+    border-color: #003366;
+    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+}
+
+.usuarios-table-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+}
+
+.usuarios-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.usuarios-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.usuarios-table thead {
+    background-color: #f1f5f9;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.usuarios-table th {
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #003366;
+    letter-spacing: 0.4px;
+}
+
+.usuarios-table td {
+    padding: 14px 16px;
+    font-size: 0.92rem;
+    color: #444444;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.usuarios-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.status-badge--active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-badge--inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-toggle-status {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-toggle-status:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-toggle-status:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-toggle-status--deactivate {
+    background-color: #d9534f;
+    color: #ffffff;
+}
+
+.btn-toggle-status--activate {
+    background-color: #003366;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .usuarios-filters-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .usuarios-title {
+        font-size: 1.6rem;
+    }
+}

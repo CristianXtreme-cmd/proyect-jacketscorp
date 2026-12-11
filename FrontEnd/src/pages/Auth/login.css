@@ -31,7 +31,7 @@
 /* Inputs con estilo moderno */
 .form-control {
   width: 100%;
-  box-sizing: border-box; /* Evita que el input se salga del contenedor */
+  box-sizing: border-box;
   font-size: 1.1rem;
   padding: 0.6rem 0.75rem;
   border-radius: 8px;
@@ -43,6 +43,42 @@
   border-color: #0046ad;
   box-shadow: 0 0 5px rgba(0, 70, 173, 0.6);
   outline: none;
+}
+
+/* Contenedor de contraseña y botón de ojo */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-field {
+  padding-right: 2.75rem; /* Espacio para que el texto no quede debajo del ojo */
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 0.65rem;
+  background: transparent;
+  border: none;
+  color: #555;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-password-btn:hover {
+  color: #0046ad;
+  background-color: rgba(0, 70, 173, 0.08);
+}
+
+.toggle-password-btn:focus {
+  outline: 2px solid rgba(0, 70, 173, 0.4);
 }
 
 /* Botón llamativo */
@@ -78,5 +114,6 @@
 }
 
 /* Clases de margen útiles */
+.mb-2 { margin-bottom: 0.5rem; }
 .mb-3 { margin-bottom: 1rem; }
 .mb-4 { margin-bottom: 1.5rem; }

@@ -9,15 +9,19 @@ class Venta extends Model
 {
     use HasFactory;
 
-    protected $table = 'ventas'; // Explicitamos el nombre de la tabla
+    protected $table = 'ventas';
 
     protected $fillable = [
+        'id_pedido',
         'fecha',
         'total',
         'metodo_pago',
+        'nombre_cliente',
+        'telefono_cliente',
     ];
 
     protected $casts = [
+        'id_pedido' => 'integer',
         'total' => 'float',
         'fecha' => 'datetime',
     ];

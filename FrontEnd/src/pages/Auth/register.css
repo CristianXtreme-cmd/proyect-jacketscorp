@@ -1,0 +1,163 @@
+/* Reinicio y fuentes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Contenedor principal que ocupa toda la pantalla y centra la tarjeta */
+.register-page-wrapper {
+    background: linear-gradient(135deg, #103f99 0%, #4a2874 50%, #d83149 100%);
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Contenedor de la tarjeta blanca */
+.card-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+/* Título azul principal */
+.card-container h2 {
+    color: #0043b2;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Contenedores de los campos de texto */
+.input-group {
+    margin-bottom: 16px;
+}
+
+/* Estilos de los inputs */
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Color gris suave para los placeholders */
+.input-group input::placeholder {
+    color: #888888;
+}
+
+/* Efecto focus azul al hacer clic en el input */
+.input-group input:focus {
+    border: 1.5px solid #0056cc;
+    box-shadow: 0 0 3px rgba(0, 86, 204, 0.3);
+}
+
+/* Contenedor de contraseña y botón de ojo */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group input.password-input-field {
+    padding-right: 44px; /* Espacio para que el texto no quede debajo del ojo */
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #555555;
+    cursor: pointer;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-password-btn:hover {
+    color: #0043b2;
+    background-color: rgba(0, 67, 178, 0.08);
+}
+
+.toggle-password-btn:focus {
+    outline: 2px solid rgba(0, 67, 178, 0.4);
+}
+
+/* Botón azul 'Registrarse' */
+.btn-submit {
+    width: 100%;
+    background-color: #004bc1;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #003fa3;
+}
+
+.btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Enlaces del pie de la tarjeta */
+.footer-links {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.footer-links a {
+    color: #0062e3;
+    text-decoration: underline;
+    font-weight: normal;
+}
+
+.footer-links a:hover {
+    color: #004bc1;
+}
+
+/* Estilos para los textos de error debajo de los inputs */
+.error-text {
+    color: #d83149;
+    font-size: 12px;
+    text-align: left;
+    display: block;
+    margin-top: 4px;
+    padding-left: 2px;
+}
+
+/* Alerta de registro exitoso */
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border: 1px solid #c3e6cb;
+}

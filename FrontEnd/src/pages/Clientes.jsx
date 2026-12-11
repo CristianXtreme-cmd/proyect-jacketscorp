@@ -1,48 +1,80 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useContext, useMemo } from "react";
 import "./Clientes.css";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContextInstance";
 
-/* ─────────────────────────────────────────
-   HELPERS
-───────────────────────────────────────── */
-const initials = name =>
-  name.trim().split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const initials = (name = "") =>
+  name
+    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase() || "CL";
 
-const isValidEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 const EMPTY_FORM = { id: "", nombre: "", telefono: "", email: "", direccion: "" };
 
-/* ─────────────────────────────────────────
-   COMPONENTE PRINCIPAL
-───────────────────────────────────────── */
+const API_BASE = "http://127.0.0.1:8000/api";
+const API = `${API_BASE}/clientes`;
+
 export default function ClientesPage() {
-
-  /* ── Navigate ── */
   const navigate = useNavigate();
-  const handleRegresar = () => navigate(-1);
+  const auth = useContext(AuthContext);
 
-  /* ── Estado ── */
   const [clientes, setClientes] = useState([]);
-  const [loading,  setLoading]  = useState(false);
-  const [search,   setSearch]   = useState("");
-  const [modal,    setModal]    = useState(null);
-  const [confirm,  setConfirm]  = useState(null);
-  const [toasts,   setToasts]   = useState([]);
-  const [form,     setForm]     = useState(EMPTY_FORM);
-  const [errors,   setErrors]   = useState({});
+  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [modal, setModal] = useState(null);
+  const [confirm, setConfirm] = useState(null);
+  const [toasts, setToasts] = useState([]);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState({});
+  const [isAdmin, setIsAdmin] = useState(
+    () => String(auth?.user?.role || "").toLowerCase() === "admin"
+  );
 
-  /* ── URL base ── */
-  const API = "http://127.0.0.1:8000/api/clientes";
+  const dashboardRoute = useMemo(
+    () => (isAdmin ? "/dashboard" : "/dashboarduser"),
+    [isAdmin]
+  );
 
-  function authHeaders() {
+  const handleRegresar = () => navigate(dashboardRoute);
+
+  const authHeaders = useCallback(() => {
     const token = localStorage.getItem("token");
     return {
       "Content-Type": "application/json",
-      ...(token ? { "Authorization": `Bearer ${token}` } : {}),
+      Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
-  }
+  }, []);
 
-  async function fetchClientes() {
+  const showToast = useCallback((msg, type = "success") => {
+    const id = Date.now() + Math.random();
+    setToasts((t) => [...t, { id, msg, type }]);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3200);
+  }, []);
+
+  const fetchCurrentUser = useCallback(async () => {
+    try {
+      const res = await fetch(`${API_BASE}/me`, {
+        method: "GET",
+        headers: authHeaders(),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      const userObj = data?.user || data?.data || data;
+      const role = String(userObj?.role || "").toLowerCase();
+      setIsAdmin(role === "admin" || userObj?.is_admin === 1 || userObj?.tipo === "admin");
+    } catch {
+      setIsAdmin(false);
+    }
+  }, [authHeaders]);
+
+  const fetchClientes = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(API, {
@@ -62,7 +94,12 @@ export default function ClientesPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [authHeaders, showToast]);
+
+  useEffect(() => {
+    fetchCurrentUser();
+    fetchClientes();
+  }, [fetchCurrentUser, fetchClientes]);
 
   async function createCliente(payload) {
     const res = await fetch(API, {
@@ -70,8 +107,8 @@ export default function ClientesPage() {
       headers: authHeaders(),
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
-    if (res.status === 401) throw new Error("No autorizado");
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 || res.status === 403) throw new Error("No autorizado");
     if (res.status === 422) throw { validation: data.errors };
     if (!res.ok) throw new Error("Error al crear");
     return data.data ?? data;
@@ -83,8 +120,8 @@ export default function ClientesPage() {
       headers: authHeaders(),
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
-    if (res.status === 401) throw new Error("No autorizado");
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401 || res.status === 403) throw new Error("No autorizado");
     if (res.status === 422) throw { validation: data.errors };
     if (res.status === 404) throw new Error("Cliente no encontrado");
     if (!res.ok) throw new Error("Error al actualizar");
@@ -96,54 +133,55 @@ export default function ClientesPage() {
       method: "DELETE",
       headers: authHeaders(),
     });
-    if (res.status === 401) throw new Error("No autorizado");
+    if (res.status === 401 || res.status === 403) throw new Error("No autorizado");
     if (res.status === 404) throw new Error("Cliente no encontrado");
     if (!res.ok) throw new Error("Error al eliminar");
   }
 
-  useEffect(() => { fetchClientes(); }, []);
-
-  const filtered = clientes.filter(c =>
-    (c.nombre    ?? "").toLowerCase().includes(search.toLowerCase()) ||
-    (c.telefono  ?? "").toLowerCase().includes(search.toLowerCase()) ||
-    (c.email     ?? "").toLowerCase().includes(search.toLowerCase()) ||
-    (c.direccion ?? "").toLowerCase().includes(search.toLowerCase())
+  const filtered = clientes.filter(
+    (c) =>
+      (c.nombre ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.telefono ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.email ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      (c.direccion ?? "").toLowerCase().includes(search.toLowerCase())
   );
 
   const totalClientes = filtered.length;
-  const conEmail      = filtered.filter(c => c.email).length;
+  const conEmail = filtered.filter((c) => c.email).length;
 
   function validate() {
     const e = {};
-    if (!form.nombre.trim())       e.nombre    = "El nombre es obligatorio.";
-    if (!form.telefono.trim())     e.telefono  = "El teléfono es obligatorio.";
-    if (!isValidEmail(form.email)) e.email     = "Ingresa un email válido.";
-    if (!form.direccion.trim())    e.direccion = "La dirección es obligatoria.";
+    if (!form.nombre.trim()) e.nombre = "El nombre es obligatorio.";
+    if (!form.telefono.trim()) e.telefono = "El teléfono es obligatorio.";
+    if (!isValidEmail(form.email)) e.email = "Ingresa un email válido.";
+    if (!form.direccion.trim()) e.direccion = "La dirección es obligatoria.";
     setErrors(e);
     return Object.keys(e).length === 0;
   }
 
-  function applyBackendErrors(validationErrors) {
+  function applyBackendErrors(validationErrors = {}) {
     const e = {};
-    if (validationErrors.nombre)    e.nombre    = validationErrors.nombre[0];
-    if (validationErrors.telefono)  e.telefono  = validationErrors.telefono[0];
-    if (validationErrors.email)     e.email     = validationErrors.email[0];
+    if (validationErrors.nombre) e.nombre = validationErrors.nombre[0];
+    if (validationErrors.telefono) e.telefono = validationErrors.telefono[0];
+    if (validationErrors.email) e.email = validationErrors.email[0];
     if (validationErrors.direccion) e.direccion = validationErrors.direccion[0];
     setErrors(e);
   }
 
   function openNew() {
+    if (!isAdmin) return;
     setForm(EMPTY_FORM);
     setErrors({});
     setModal("new");
   }
 
   function openEdit(c) {
+    if (!isAdmin) return;
     setForm({
-      id:        c.id,
-      nombre:    c.nombre    ?? "",
-      telefono:  c.telefono  ?? "",
-      email:     c.email     ?? "",
+      id: c.id,
+      nombre: c.nombre ?? "",
+      telefono: c.telefono ?? "",
+      email: c.email ?? "",
       direccion: c.direccion ?? "",
     });
     setErrors({});
@@ -156,15 +194,16 @@ export default function ClientesPage() {
   }
 
   async function handleSave() {
+    if (!isAdmin) return;
     if (!validate()) {
       showToast("Completa los campos correctamente.", "error");
       return;
     }
 
     const payload = {
-      nombre:    form.nombre.trim(),
-      telefono:  form.telefono.trim(),
-      email:     form.email.trim(),
+      nombre: form.nombre.trim(),
+      telefono: form.telefono.trim(),
+      email: form.email.trim(),
       direccion: form.direccion.trim(),
     };
 
@@ -183,7 +222,7 @@ export default function ClientesPage() {
         applyBackendErrors(err.validation);
         showToast("Corrige los errores indicados.", "error");
       } else if (err?.message === "No autorizado") {
-        showToast("⚠️ Sesión expirada. Vuelve a iniciar sesión.", "error");
+        showToast("⚠️ No tienes permisos o tu sesión expiró.", "error");
       } else {
         showToast("❌ Error al guardar. Intenta de nuevo.", "error");
       }
@@ -191,6 +230,7 @@ export default function ClientesPage() {
   }
 
   async function handleDelete() {
+    if (!isAdmin || !confirm) return;
     try {
       await deleteCliente(confirm);
       showToast("🗑️ Cliente eliminado.", "error");
@@ -198,51 +238,40 @@ export default function ClientesPage() {
       fetchClientes();
     } catch (err) {
       if (err?.message === "No autorizado") {
-        showToast("⚠️ Sesión expirada. Vuelve a iniciar sesión.", "error");
+        showToast("⚠️ No tienes permisos o tu sesión expiró.", "error");
       } else {
         showToast("❌ Error al eliminar.", "error");
       }
     }
   }
 
-  function showToast(msg, type = "success") {
-    const id = Date.now();
-    setToasts(t => [...t, { id, msg, type }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3200);
-  }
+  const setField = (key, val) => setForm((f) => ({ ...f, [key]: val }));
 
-  const setField = (key, val) => setForm(f => ({ ...f, [key]: val }));
-
-  /* ─────────────────────────────────────────
-     RENDER
-  ───────────────────────────────────────── */
   return (
     <div className="clientes-page">
-
-      {/* ── NAVBAR ── */}
       <nav className="clientes-navbar">
         <div className="clientes-navbar__logo">
-          <span>JACKETS</span><span>CORP</span>
+          <span>JACKETS</span>
+          <span>CORP</span>
         </div>
         <div className="clientes-navbar__links">
           <button className="clientes-btn-logout" onClick={handleRegresar}>
-            ⏻ Regresar
+            ← Dashboard
           </button>
         </div>
       </nav>
 
-      {/* ── HERO ── */}
       <div className="clientes-hero">
         <h1 className="clientes-hero__title">Gestión de Clientes</h1>
         <p className="clientes-hero__subtitle">
-          Módulo de registro y administración de clientes — <b>JacketsCorp</b>
+          {isAdmin
+            ? "Módulo de registro y administración de clientes — "
+            : "Directorio de consulta de clientes — "}
+          <b>JacketsCorp</b>
         </p>
       </div>
 
-      {/* ── MAIN ── */}
       <main className="clientes-main">
-
-        {/* Stats */}
         <div className="clientes-stats">
           <div className="clientes-stat-card">
             <span className="clientes-stat-card__label">Total Clientes</span>
@@ -262,13 +291,19 @@ export default function ClientesPage() {
           </div>
         </div>
 
-        {/* Toolbar */}
         <div className="clientes-toolbar">
           <h2 className="clientes-toolbar__title">👥 Registro de Clientes</h2>
           <div className="clientes-toolbar__right">
             <div className="clientes-search-wrap">
-              <svg className="clientes-search-wrap__icon" width="14" height="14" fill="none"
-                   stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg
+                className="clientes-search-wrap__icon"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.35-4.35" />
               </svg>
@@ -276,16 +311,17 @@ export default function ClientesPage() {
                 className="clientes-search-wrap__input"
                 placeholder="Buscar cliente..."
                 value={search}
-                onChange={e => setSearch(e.target.value)}
+                onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <button className="clientes-btn clientes-btn--primary" onClick={openNew}>
-              ＋ Nuevo Cliente
-            </button>
+            {isAdmin && (
+              <button className="clientes-btn clientes-btn--primary" onClick={openNew}>
+                ＋ Nuevo Cliente
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Tabla */}
         <div className="clientes-table-card">
           <table>
             <thead>
@@ -294,36 +330,45 @@ export default function ClientesPage() {
                 <th>Teléfono</th>
                 <th>Email</th>
                 <th>Dirección</th>
-                <th>Acciones</th>
+                {isAdmin && <th>Acciones</th>}
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: "center" }}>
+                  <td colSpan={isAdmin ? 5 : 4} style={{ textAlign: "center" }}>
                     <span className="clientes-spinner" />
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5}>
+                  <td colSpan={isAdmin ? 5 : 4}>
                     <div className="clientes-empty-state">
-                      <svg className="clientes-empty-state__icon" width="52" height="52"
-                           fill="none" stroke="#b0bcd4" strokeWidth="1.4" viewBox="0 0 24 24">
+                      <svg
+                        className="clientes-empty-state__icon"
+                        width="52"
+                        height="52"
+                        fill="none"
+                        stroke="#b0bcd4"
+                        strokeWidth="1.4"
+                        viewBox="0 0 24 24"
+                      >
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                         <circle cx="9" cy="7" r="4" />
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                       </svg>
                       <p className="clientes-empty-state__title">No hay clientes registrados aún.</p>
-                      <span className="clientes-empty-state__sub">
-                        Haz clic en <b>"＋ Nuevo Cliente"</b> para agregar el primero.
-                      </span>
+                      {isAdmin && (
+                        <span className="clientes-empty-state__sub">
+                          Haz clic en <b>"＋ Nuevo Cliente"</b> para agregar el primero.
+                        </span>
+                      )}
                     </div>
                   </td>
                 </tr>
               ) : (
-                filtered.map(c => (
+                filtered.map((c) => (
                   <tr key={c.id}>
                     <td data-label="Cliente">
                       <div className="clientes-cliente-info">
@@ -337,39 +382,36 @@ export default function ClientesPage() {
                     <td data-label="Teléfono">📞 {c.telefono}</td>
                     <td data-label="Email">✉️ {c.email}</td>
                     <td data-label="Dirección">📍 {c.direccion}</td>
-                    <td data-label="Acciones">
-                      <div className="clientes-td-actions">
-                        <button className="clientes-btn clientes-btn--edit" onClick={() => openEdit(c)}>
-                          ✏️ Editar
-                        </button>
-                        <button className="clientes-btn clientes-btn--del" onClick={() => setConfirm(c.id)}>
-                          🗑 Eliminar
-                        </button>
-                      </div>
-                    </td>
+                    {isAdmin && (
+                      <td data-label="Acciones">
+                        <div className="clientes-td-actions">
+                          <button className="clientes-btn clientes-btn--edit" onClick={() => openEdit(c)}>
+                            ✏️ Editar
+                          </button>
+                          <button className="clientes-btn clientes-btn--del" onClick={() => setConfirm(c.id)}>
+                            🗑 Eliminar
+                          </button>
+                        </div>
+                      </td>
+                    )}
                   </tr>
                 ))
               )}
             </tbody>
           </table>
         </div>
-
       </main>
 
-      {/* ── FOOTER ── */}
       <footer className="clientes-footer">
-        <div className="clientes-footer__logo">Jackets <span>Corp</span></div>
+        <div className="clientes-footer__logo">
+          Jackets <span>Corp</span>
+        </div>
         <span>Tu tienda de chaquetas de confianza. Calidad y estilo en cada prenda.</span>
       </footer>
 
-      {/* ── MODAL Agregar / Editar ── */}
-      {modal && (
-        <div
-          className="clientes-overlay"
-          onClick={e => e.target === e.currentTarget && closeModal()}
-        >
+      {modal && isAdmin && (
+        <div className="clientes-overlay" onClick={(e) => e.target === e.currentTarget && closeModal()}>
           <div className="clientes-modal">
-
             <div className="clientes-modal__header">
               <h3 className="clientes-modal__title">
                 {modal === "new" ? "👤 Nuevo Cliente" : "✏️ Editar Cliente"}
@@ -379,7 +421,6 @@ export default function ClientesPage() {
 
             <div className="clientes-modal__body">
               <div className="clientes-form-grid">
-
                 {modal === "edit" && (
                   <div className="clientes-field clientes-field--full">
                     <label>ID de Cliente</label>
@@ -394,7 +435,7 @@ export default function ClientesPage() {
                     placeholder="Ej: María García"
                     value={form.nombre}
                     className={errors.nombre ? "clientes-input-error" : ""}
-                    onChange={e => setField("nombre", e.target.value)}
+                    onChange={(e) => setField("nombre", e.target.value)}
                   />
                   {errors.nombre && <span className="clientes-field__error">{errors.nombre}</span>}
                 </div>
@@ -406,7 +447,7 @@ export default function ClientesPage() {
                     placeholder="Ej: 3001234567"
                     value={form.telefono}
                     className={errors.telefono ? "clientes-input-error" : ""}
-                    onChange={e => setField("telefono", e.target.value)}
+                    onChange={(e) => setField("telefono", e.target.value)}
                   />
                   {errors.telefono && <span className="clientes-field__error">{errors.telefono}</span>}
                 </div>
@@ -418,7 +459,7 @@ export default function ClientesPage() {
                     placeholder="Ej: maria@correo.com"
                     value={form.email}
                     className={errors.email ? "clientes-input-error" : ""}
-                    onChange={e => setField("email", e.target.value)}
+                    onChange={(e) => setField("email", e.target.value)}
                   />
                   {errors.email && <span className="clientes-field__error">{errors.email}</span>}
                 </div>
@@ -430,11 +471,10 @@ export default function ClientesPage() {
                     placeholder="Ej: Calle 123 #45-67, Bogotá"
                     value={form.direccion}
                     className={errors.direccion ? "clientes-input-error" : ""}
-                    onChange={e => setField("direccion", e.target.value)}
+                    onChange={(e) => setField("direccion", e.target.value)}
                   />
                   {errors.direccion && <span className="clientes-field__error">{errors.direccion}</span>}
                 </div>
-
               </div>
             </div>
 
@@ -446,16 +486,14 @@ export default function ClientesPage() {
                 {modal === "new" ? "Guardar Cliente" : "Actualizar Cliente"}
               </button>
             </div>
-
           </div>
         </div>
       )}
 
-      {/* ── MODAL Confirmar eliminación ── */}
-      {confirm && (
+      {confirm && isAdmin && (
         <div
           className="clientes-overlay clientes-overlay--top"
-          onClick={e => e.target === e.currentTarget && setConfirm(null)}
+          onClick={(e) => e.target === e.currentTarget && setConfirm(null)}
         >
           <div className="clientes-confirm-box">
             <div className="clientes-confirm-box__icon">🗑️</div>
@@ -475,15 +513,13 @@ export default function ClientesPage() {
         </div>
       )}
 
-      {/* ── TOASTS ── */}
       <div className="clientes-toast-wrap">
-        {toasts.map(t => (
+        {toasts.map((t) => (
           <div key={t.id} className={`clientes-toast clientes-toast--${t.type}`}>
             {t.msg}
           </div>
         ))}
       </div>
-
     </div>
   );
 }

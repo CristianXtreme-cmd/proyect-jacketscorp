@@ -1,156 +1,799 @@
-:root {
-    --corp-blue: #003366;
-    --corp-red: #d9534f;
-    --corp-light: #f8f9fa;
-    --corp-white: #ffffff;
-    --footer-bg: #1a1d21;
+/* RESET GENERAL COMPONENT */
+.dashboard-layout * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.dashboard-container {
-    background-color: var(--corp-light);
+.dashboard-layout {
+    background-color: #f8f9fa;
     min-height: 100vh;
-    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333333;
 }
 
-/* Navbar */
-.corp-navbar { 
-    border-bottom: 3px solid var(--corp-red); 
-    background-color: white !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+/* CONTENEDOR ANCHO ESTÁNDAR */
+.navbar-container,
+.header-container,
+.main-content-wrapper,
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-.corp-brand { 
-    font-weight: 800; 
-    color: var(--corp-blue) !important; 
-    text-transform: uppercase; 
+/* =======================================================
+   CUSTOM NAVBAR (ESTILO CORPORATIVO NATIVO)
+   ======================================================= */
+.custom-navbar {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 4px solid #d9534f;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    position: relative;
 }
 
-.corp-brand span { 
-    color: var(--corp-red); 
-}
-
-/* Header */
-.dashboard-header {
-    background-color: var(--corp-blue);
-    background-image: linear-gradient(135deg, var(--corp-blue) 0%, #001f3f 100%);
-    color: var(--corp-white);
-    padding: 60px 0;
-    margin-bottom: 40px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-/* Cards */
-.corp-card { 
-    border: none; 
-    border-radius: 12px; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
-    transition: transform 0.3s ease, box-shadow 0.3s ease; 
-    background-color: white;
-}
-
-.corp-card:hover { 
-    transform: translateY(-5px); 
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.welcome-card { 
-    border-left: 6px solid var(--corp-blue); 
-}
-
-.stats-card { 
-    border-bottom: 6px solid var(--corp-red); 
-}
-
-.stats-number { 
-    font-size: 3rem; 
-    font-weight: bold; 
-    color: var(--corp-blue); 
-}
-
-/* Buttons */
-.btn-corp { 
-    background-color: var(--corp-blue); 
-    color: white; 
-    border: none;
-    transition: 0.3s;
-}
-
-.btn-corp:hover { 
-    background-color: #002244; 
-    color: white; 
-}
-
-.btn-outline-corp { 
-    border: 2px solid var(--corp-blue); 
-    color: var(--corp-blue); 
-    font-weight: 600; 
-    transition: 0.3s;
-}
-
-.btn-outline-corp:hover {
-    background-color: var(--corp-blue);
-    color: white;
-}
-
-/* Footer (Replica de la Imagen) */
-.main-footer { 
-    background-color: var(--footer-bg); 
-    color: #adb5bd; 
-    padding: 70px 0 30px 0; 
-    font-size: 0.95rem;
-    margin-top: 60px;
-}
-
-.footer-brand { 
-    color: white; 
-    display: flex; 
-    align-items: center; 
-    font-weight: bold; 
-    font-size: 1.5rem; 
-    margin-bottom: 20px; 
-}
-
-.footer-brand i { 
-    color: #2b7fff; 
-    margin-right: 12px; 
-}
-
-.footer-title { 
-    color: white; 
-    font-weight: bold; 
-    margin-bottom: 25px; 
-    text-transform: uppercase;
-    font-size: 1rem;
-    letter-spacing: 1px;
-}
-
-.contact-info li {
-    margin-bottom: 15px;
+.navbar-container {
     display: flex;
+    justify-content: space-between;
     align-items: center;
 }
 
-.contact-info i { 
-    color: #2b7fff; 
-    width: 25px; 
-    margin-right: 10px; 
-    text-align: center; 
+.corp-brand {
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: #003366;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.corp-brand span {
+    color: #d9534f;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-link-item {
+    text-decoration: none;
+    color: #555555;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link-item i {
+    margin-right: 5px;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+    color: #003366;
+}
+
+.nav-link-item.active {
+    font-weight: 700;
+}
+
+.nav-logout-btn {
+    background: transparent;
+    border: none;
+    color: #d9534f;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: opacity 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+    opacity: 0.8;
+}
+
+/* =======================================================
+   CUSTOM HEADER (BLOQUE AZUL CON DEGRADADO PERFECTO)
+   ======================================================= */
+.custom-header {
+    width: 100%;
+    background: #003366;
+    background-image: linear-gradient(135deg, #003366 0%, #001f3f 100%);
+    padding: 45px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.header-subtitle {
+    color: #e2e8f0;
     font-size: 1.1rem;
+    font-weight: 400;
 }
 
-.social-bar a { 
-    color: #adb5bd; 
-    margin-right: 20px; 
-    font-size: 1.3rem; 
-    transition: color 0.3s;
+.header-subtitle strong {
+    color: #ffffff;
 }
 
-.social-bar a:hover {
-    color: white;
+/* =======================================================
+   MAIN CONTENT & LAYOUT GRID
+   ======================================================= */
+.main-content-wrapper {
+    margin-top: 35px;
+    margin-bottom: 50px;
 }
 
-.footer-bottom { 
-    border-top: 1px solid #2d3238; 
-    padding-top: 25px; 
-    margin-top: 50px; 
+.stats-grid-row {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+/* CARDS NATIVAS */
+.main-stats-card, .side-stats-card, .shortcut-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-stats-card {
+    flex: 2;
+    min-width: 300px;
+}
+
+.side-stats-card {
+    flex: 1;
+    min-width: 250px;
+    justify-content: center;
+}
+
+.text-center-card {
+    text-align: center;
+}
+
+/* Modificadores de bordes decorativos */
+.welcome-card {
+    border-left: 6px solid #003366;
+}
+
+.side-stats-card {
+    border-bottom: 6px solid #d9534f;
+}
+
+/* Tipografía de las Cards */
+.card-title-blue {
+    color: #003366;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.card-title-blue i {
+    margin-right: 8px;
+}
+
+.card-description {
+    color: #666666;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.card-action-area {
+    margin-top: auto;
+}
+
+.btn-corp-action {
+    background-color: #003366;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-corp-action:hover {
+    background-color: #002244;
+}
+
+.btn-corp-action i {
+    margin-right: 8px;
+}
+
+/* Números y marcadores de estadísticas */
+.stats-label {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #888888;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.stats-number-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.stats-indicator-success {
+    color: #2ec4b6;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stats-indicator-success i {
+    margin-right: 4px;
+}
+
+/* Spinner Nativo */
+.custom-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #003366;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 10px auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* =======================================================
+   SECCIÓN ATAJOS RÁPIDOS (GRID DINÁMICO)
+   ======================================================= */
+.shortcuts-section {
+    width: 100%;
+}
+
+.shortcuts-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #333333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.shortcuts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.shortcut-card {
+    text-align: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #eaeaea;
+}
+
+.shortcut-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.shortcut-icon-wrapper {
+    margin-bottom: 12px;
+}
+
+.shortcut-card-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444444;
+}
+
+/* Colores de íconos personalizados para reemplazar clases de bootstrap */
+.text-primary { color: #0066cc; }
+.text-danger { color: #d9534f; }
+.text-success { color: #2ec4b6; }
+.text-warning { color: #f0ad4e; }
+.text-info { color: #5bc0de; }
+.text-purple { color: #6f42c1; }
+.text-secondary { color: #6c757d; }
+
+/* =======================================================
+   CUSTOM FOOTER NATIVO
+   ======================================================= */
+.custom-footer {
+    background-color: #1a1d21;
+    color: #adb5bd;
+    padding: 60px 0 25px 0;
+    font-size: 0.95rem;
+    margin-top: 50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.footer-brand-title {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer-brand-title i {
+    color: #3a86ff;
+    margin-right: 8px;
+}
+
+.footer-brand-desc {
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.footer-social-bar {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.footer-social-bar a {
+    color: #adb5bd;
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+}
+
+.footer-social-bar a:hover {
+    color: #ffffff;
+}
+
+.footer-section-title {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+}
+
+.footer-links-list,
+.footer-contact-list {
+    list-style: none;
+}
+
+.footer-links-list li,
+.footer-contact-list li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.footer-links-list a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links-list a:hover {
+    color: #ffffff;
+}
+
+.footer-contact-list i {
+    color: #3a86ff;
+    width: 20px;
+    margin-right: 8px;
+}
+
+.footer-bottom-bar {
+    border-top: 1px solid #2d3238;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* =======================================================
+   CALENDARIO DE CITAS COMPACTO (PANEL ADMINISTRADOR)
+   ======================================================= */
+.admin-calendar-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eaeaea;
+    border-left: 6px solid #003366;
+    padding: 18px 20px;
+    margin-bottom: 36px;
+}
+
+.admin-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #555555;
+}
+
+.cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.cal-dot--pendiente {
+    background-color: #f0ad4e;
+}
+
+.cal-dot--confirmada {
+    background-color: #2ec4b6;
+}
+
+.cal-dot--completada {
+    background-color: #0066cc;
+}
+
+.cal-dot--cancelada {
+    background-color: #d9534f;
+}
+
+.cal-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cal-month-label {
+    min-width: 125px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #003366;
+}
+
+.cal-nav-btn,
+.cal-today-btn {
+    background-color: #f8f9fa;
+    color: #003366;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cal-nav-btn:hover,
+.cal-today-btn:hover {
+    background-color: #003366;
+    color: #ffffff;
+    border-color: #003366;
+}
+
+.cal-loading-box {
+    padding: 18px 12px;
+    text-align: center;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+.admin-calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.cal-grid-wrapper {
+    max-width: 660px;
+}
+
+.cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.cal-weekday {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #666666;
+    text-transform: uppercase;
+    padding: 3px 0;
+}
+
+.cal-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-day-cell {
+    min-height: 54px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 5px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cal-day-cell:hover:not(.is-empty) {
+    border-color: #0066cc;
+    box-shadow: 0 2px 6px rgba(0, 51, 102, 0.08);
+    transform: translateY(-1px);
+}
+
+.cal-day-cell.is-empty {
+    background-color: #f8f9fa;
+    border-style: dashed;
+    cursor: default;
+}
+
+.cal-day-cell.is-today .cal-day-num {
+    background-color: #d9534f;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0 5px;
+}
+
+.cal-day-cell.is-selected {
+    border: 2px solid #003366;
+    background-color: #f0f6ff;
+}
+
+.cal-day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.cal-day-num {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #333333;
+}
+
+.cal-day-total {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background-color: #003366;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0 5px;
+}
+
+.cal-day-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 2px;
+}
+
+.cal-pill {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+    line-height: 1.25;
+}
+
+.cal-pill--pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.cal-pill--confirmada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.cal-pill--completada {
+    background-color: #dbeafe;
+    color: #003366;
+}
+
+.cal-pill--cancelada {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.cal-detail-panel {
+    background-color: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cal-detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.cal-detail-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #003366;
+}
+
+.cal-detail-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #003366;
+    background-color: #dbeafe;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.cal-summary-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 8px;
+    font-size: 0.74rem;
+    color: #555555;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 9px;
+}
+
+.cal-empty-msg {
+    font-size: 0.78rem;
+    color: #666666;
+    text-align: center;
+    padding: 8px 4px;
+}
+
+.cal-citas-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 195px;
+    overflow-y: auto;
+}
+
+.cal-cita-item {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 7px 9px;
+}
+
+.cal-cita-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: #003366;
+    margin-bottom: 2px;
+}
+
+.cal-cita-cliente {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #333333;
+}
+
+.cal-cita-servicio {
+    font-size: 0.72rem;
+    color: #666666;
+    margin-top: 1px;
+}
+
+.cal-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.cal-badge--pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.cal-badge--confirmada {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.cal-badge--completada {
+    background-color: #dbeafe;
+    color: #003366;
+}
+
+.cal-badge--cancelada {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.cal-manage-btn {
+    width: 100%;
+    background-color: #003366;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cal-manage-btn:hover {
+    background-color: #002244;
+}
+
+/* RESPONSIVE DESIGN NATIVO (Media Queries) */
+@media (max-width: 900px) {
+    .admin-calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cal-grid-wrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid-row {
+        flex-direction: column;
+    }
+    .custom-navbar .navbar-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-menu {
+        gap: 15px;
+    }
 }

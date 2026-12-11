@@ -10,16 +10,14 @@ class Inventario extends Model
     use HasFactory;
 
     protected $table = 'inventarios';
-
     protected $primaryKey = 'id_inventario';
 
     protected $fillable = [
-        'id_inventario',
         'id_producto',
+        'nombre',
         'cantidad',
         'stock_minimo',
-        'nombre',
         'estado',
-        'precio'
+        'precio',
     ];
 }

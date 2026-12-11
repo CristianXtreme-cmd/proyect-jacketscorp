@@ -9,17 +9,19 @@ class Pedido extends Model
 {
     use HasFactory;
 
-    // Nombre de la tabla si no sigue la convención de Laravel (pedidos)
     protected $table = 'pedidos';
+    public $timestamps = false;
 
     protected $fillable = [
-        'id',
+        'user_id',
+        'codigo_registro',
         'nombre_producto',
         'talla',
         'color',
         'cantidad',
         'nombre_cliente',
         'telefono',
-        'direccion'
+        'direccion',
+        'estado',
     ];
 }
